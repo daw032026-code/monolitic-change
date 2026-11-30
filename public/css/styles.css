@@ -1,0 +1,54 @@
+body {
+  background-color: #1c1e23;
+  font-family: "Commissioner", Arial, sans-serif;
+}
+
+.logo {
+  color: #ec2c22 !important;
+  font-weight: bold;
+  font-size: 26px;
+}
+
+.btn-warning {
+  background-color: #ffdb00;
+  border-color: #ffdb00;
+  font-weight: bold;
+}
+
+.portada {
+  background:
+    linear-gradient(180deg, transparent 60%, #1c1e23 100%),
+    linear-gradient(90deg, #263445 0%, #2b3039 60%, #3d3d2a 100%);
+}
+
+.titulo-portada {
+  font-size: 50px;
+}
+
+@media (min-width: 992px) {
+  .titulo-portada {
+    font-size: 80px;
+  }
+}
+
+.foto-historia {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+}
+
+.raya-roja {
+  width: 50px;
+  height: 5px;
+  background-color: #ec2c22;
+}
+
+.img-tarjeta {
+  height: 160px;
+  object-fit: cover;
+}
+
+.boton-flecha{
+  height: 40px; 
+  width: 40px;
+}

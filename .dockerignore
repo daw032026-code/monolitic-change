@@ -1,0 +1,8 @@
+vendor
+node_modules
+public/build
+.env
+.git
+.idea
+.claude
+storage/logs/*.log

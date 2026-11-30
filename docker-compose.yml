@@ -1,0 +1,34 @@
+services:
+
+  # Base de datos MySQL
+  db:
+    image: mysql:8.4
+    container_name: changeorg_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass_2026
+      MYSQL_DATABASE: changeorg
+      MYSQL_USER: changeorg
+      MYSQL_PASSWORD: changeorg_pass_2026
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # Aplicación Laravel (PHP + Apache)
+  app:
+    build: .
+    container_name: changeorg_app
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8000:80"
+    env_file:
+      - .env
+    volumes:
+      - imagenes:/var/www/html/public/imagenes
+
+volumes:
+  db_data:
+  imagenes:
