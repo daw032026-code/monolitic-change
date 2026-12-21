@@ -11,7 +11,7 @@ Solo **Docker Desktop**. No hace falta instalar PHP, Composer, Node.js, Apache n
 | Servicio | Imagen                         | Puerto | Función                      |
 |----------|--------------------------------|--------|------------------------------|
 | `app`    | propia (`php:8.3-apache`)      | 8000   | Laravel servido por Apache   |
-| `db`     | `mysql:8.4`                    | 3307   | Base de datos MySQL          |
+| `db`     | `mysql:8.4`                    | 3309   | Base de datos MySQL          |
 
 Node.js y Composer solo se usan al construir la imagen.
 
@@ -64,7 +64,7 @@ Después de cambiarlo, si estás en Docker, aplícalo con `docker compose up -d`
 
 4. Abrir <http://localhost:8000>
 
-Para ver la base de datos desde PhpStorm: host `localhost`, puerto `3307`, usuario `changeorg`.
+Para ver la base de datos desde PhpStorm: host `localhost`, puerto `3309`, usuario `changeorg`.
 
 ## Prueba de persistencia
 
