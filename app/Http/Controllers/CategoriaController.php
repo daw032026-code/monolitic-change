@@ -38,6 +38,6 @@ class CategoriaController extends Controller
     public function listPeticiones($id){
         $categoria = Categoria::findOrfail($id);
         $peticiones = $categoria->peticiones;
-        return response()->json(['message'=>'Peticiones de la categoria', 'data'=>$peticiones]);
+        return response()->json(['message'=>'peticiones de la categoria', 'data'=>$peticiones]);
     }
 }

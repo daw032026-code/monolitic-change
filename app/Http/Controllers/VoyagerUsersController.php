@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class VoyagerUsersController extends Controller
 {
-    // Peticiones firmadas por el usuario logueado
+    // peticiones firmadas por el usuario logueado
     public function peticionesFirmadas(Request $request)
     {
         try {

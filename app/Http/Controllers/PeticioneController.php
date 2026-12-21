@@ -30,7 +30,7 @@ class PeticioneController extends Controller implements HasMiddleware
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage());
         }
-        $titulo = 'Peticiones populares';
+        $titulo = 'peticiones populares';
         return view('peticiones.index', compact('peticiones', 'titulo'));
     }
 
@@ -104,9 +104,7 @@ class PeticioneController extends Controller implements HasMiddleware
     {
         try {
             $peticion = Peticione::findOrFail($id);
-            if ($peticion->user_id != Auth::id()) {
-                return back()->withError('Solo puedes editar tus peticiones');
-            }
+            $this->authorize('update', $peticion);
             $categorias = Categoria::all();
         } catch (\Exception $exception) {
             return back()->withError($exception->getMessage());
@@ -127,9 +125,7 @@ class PeticioneController extends Controller implements HasMiddleware
 
         try {
             $peticion = Peticione::findOrFail($id);
-            if ($peticion->user_id != Auth::id()) {
-                return back()->withError('Solo puedes editar tus peticiones');
-            }
+            $this->authorize('update', $peticion);
             $peticion->fill($request->only('titulo', 'descripcion', 'destinatario'));
             $peticion->categoria()->associate(Categoria::findOrFail($request->input('categoria')));
             $peticion->save();
@@ -149,9 +145,7 @@ class PeticioneController extends Controller implements HasMiddleware
     {
         try {
             $peticion = Peticione::findOrFail($id);
-            if ($peticion->user_id != Auth::id()) {
-                return back()->withError('Solo puedes borrar tus peticiones');
-            }
+            $this->authorize('delete', $peticion);
             if($peticion->firmas()->count() > 0){
                 return back()->withError('No puedes borrar una petición con firmas');
             }

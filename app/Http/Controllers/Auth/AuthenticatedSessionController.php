@@ -28,7 +28,10 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home', absolute: false));
+        if (Auth::user()->role_id == 2) {
+            return redirect()->route('admin.home');
+        }
+        return redirect()->route('home');
     }
 
     /**
